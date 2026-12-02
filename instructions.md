@@ -1,5 +1,7 @@
 # UPS Watch
 
+UPS Watch only reads the UPS. Safe shutdown stays with StartOS's own **UPS Monitor**, under **System**.
+
 ## Documentation
 
 - [Grafana dashboards](https://grafana.com/docs/grafana/latest/dashboards/) ([source](https://github.com/grafana/grafana/tree/main/docs/sources/visualizations/dashboards)) — how to use, zoom, and customize the charts.
