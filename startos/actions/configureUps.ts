@@ -86,13 +86,13 @@ export const configureUps = sdk.Action.withInput(
 
   inputSpec,
 
-  async () => {
+  async ({ effects }) => {
     const ups = await storeJson.read((s) => s.upses[0]).once()
     if (!ups) return null
     const { name, host, port, upsName } = ups
     return {
       name,
-      location: isLocalUps(ups)
+      location: isLocalUps(ups, await sdk.getOsIp(effects))
         ? { selection: 'local' as const, value: {} }
         : { selection: 'remote' as const, value: { host, port, upsName } },
     }
@@ -103,7 +103,9 @@ export const configureUps = sdk.Action.withInput(
     const { location } = input
     const ups = {
       name: input.name,
-      ...(location.selection === 'remote' ? location.value : localUps),
+      ...(location.selection === 'remote'
+        ? location.value
+        : { host: await sdk.getOsIp(effects), ...localUps }),
     }
     await storeJson.merge(effects, { upses: [ups, ...rest] })
   },
