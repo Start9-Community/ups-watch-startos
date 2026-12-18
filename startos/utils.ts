@@ -31,11 +31,11 @@ export const pollIntervalMs = 5_000
 
 export type Ups = { name: string; host: string; port: number; upsName: string }
 
-/** The NUT server StartOS runs for its own UPS, as a service container reaches it. */
-export const localUps = { host: '10.0.3.1', port: 3493, upsName: 'startos' }
+/** The NUT server StartOS runs for its own UPS, at `sdk.getOsIp`. */
+export const localUps = { port: 3493, upsName: 'startos' }
 
-export const isLocalUps = (ups: Omit<Ups, 'name'>) =>
-  ups.host === localUps.host &&
+export const isLocalUps = (ups: Omit<Ups, 'name'>, osIp: string) =>
+  ups.host === osIp &&
   ups.port === localUps.port &&
   ups.upsName === localUps.upsName
 

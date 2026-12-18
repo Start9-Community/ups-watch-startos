@@ -11,7 +11,6 @@ import {
   describeReading,
   exporterPort,
   exporterVariables,
-  localUps,
   pollIntervalMs,
   prometheusPort,
   readUps,
@@ -53,6 +52,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .const(effects)
   if (!config) throw new Error('store.json is missing')
   const ups = config.upses[0]
+  const osIp = await sdk.getOsIp(effects)
   const rootUrl = await primaryUrl.bestUsable(effects).const()
 
   const grafanaSub = sdk.SubContainer.of(
@@ -261,7 +261,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
               : {
                   result: 'failure',
                   message:
-                    ups.host === localUps.host
+                    ups.host === osIp
                       ? i18n(
                           'UPS unreachable. In System > UPS Monitor, check that a UPS is connected and "Other clients can monitor" is on. If this server has no UPS Monitor, choose Another NUT server in Configure UPS.',
                         )
