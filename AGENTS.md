@@ -6,6 +6,8 @@ Develop it inside a StartOS packaging workspace created by `start-cli s9pk init-
 which provides the packaging guide and agent context one level up. If you're reading this in a
 bare clone with no workspace, the full guide is at <https://docs.start9.com/packaging>.
 
+## This repo
+
 - Never read `alert-state.json` with `.const()`: it is rewritten on every UPS state change,
   so a reactive read would restart the service mid-outage.
 - Don't store the Grafana admin password. `setAdminPassword` hands it to Grafana's CLI and
